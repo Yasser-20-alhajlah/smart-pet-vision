@@ -1,0 +1,233 @@
+{
+  "part": 9,
+  "executed_utc": "2026-11-30T14:20:44Z",
+  "rule": {
+    "validated_conf": 0.1,
+    "decision_set": "oxford_val",
+    "serve_validated_if": "on the validation split the number of referred images and every per-reason count are the same at both confidences; otherwise the served value stays",
+    "report_only": "the Oxford test split and the team photos are run at both values and reported; they do not enter the decision"
+  },
+  "rules_fixed_on": "2026-11-30, before the first run",
+  "served_conf": 0.25,
+  "validated_conf": 0.1,
+  "other_served_settings": {
+    "detector_conf": 0.4,
+    "detector_iou": 0.5,
+    "segmenter_iou": 0.7,
+    "mask_match_iou": 0.1,
+    "min_mask_fraction": 0.05,
+    "verify_threshold": 0.9,
+    "imgsz": 640,
+    "review_mode": "off"
+  },
+  "device": "cuda:0",
+  "sets": {
+    "oxford_val": {
+      "role": "decision",
+      "n": 1106,
+      "served": {
+        "n": 1106,
+        "referred": 34,
+        "reason_counts": {
+          "animal_too_small": 2,
+          "disagreement": 10,
+          "low_confidence": 1,
+          "multiple_animals": 12,
+          "no_animal": 7,
+          "segmentation_disagreement": 5
+        },
+        "unmatched": 7,
+        "images_with_several_masks": 9
+      },
+      "validated": {
+        "n": 1106,
+        "referred": 40,
+        "reason_counts": {
+          "animal_too_small": 2,
+          "disagreement": 10,
+          "low_confidence": 1,
+          "multiple_animals": 18,
+          "no_animal": 7,
+          "segmentation_disagreement": 5
+        },
+        "unmatched": 7,
+        "images_with_several_masks": 15
+      },
+      "images_changed_verdict": 6,
+      "newly_referred": 6,
+      "newly_ready": 0,
+      "images_changed_reasons": 6,
+      "reasons_added": {
+        "multiple_animals": 6
+      },
+      "reasons_removed": {},
+      "images_with_changed_detector_or_classifier_output": 0,
+      "newly_referred_images": [
+        "boxer_141",
+        "staffordshire_bull_terrier_111",
+        "boxer_158",
+        "german_shorthaired_194",
+        "havanese_69",
+        "Sphynx_234"
+      ],
+      "newly_ready_images": [],
+      "served_baseline_vs_report": {
+        "reference": {
+          "source": "P2_gap_experiments_20261102.json (T4, code 879b0e8)",
+          "referred": 35,
+          "unmatched": 7
+        },
+        "this_run": {
+          "referred": 34,
+          "unmatched": 7
+        },
+        "same": false
+      }
+    },
+    "oxford_test": {
+      "role": "report_only",
+      "n": 1106,
+      "served": {
+        "n": 1106,
+        "referred": 46,
+        "reason_counts": {
+          "animal_too_small": 2,
+          "disagreement": 12,
+          "multiple_animals": 26,
+          "no_animal": 7,
+          "segmentation_disagreement": 11
+        },
+        "unmatched": 7,
+        "images_with_several_masks": 20
+      },
+      "validated": {
+        "n": 1106,
+        "referred": 55,
+        "reason_counts": {
+          "animal_too_small": 2,
+          "disagreement": 12,
+          "multiple_animals": 37,
+          "no_animal": 7,
+          "segmentation_disagreement": 11
+        },
+        "unmatched": 7,
+        "images_with_several_masks": 32
+      },
+      "images_changed_verdict": 9,
+      "newly_referred": 9,
+      "newly_ready": 0,
+      "images_changed_reasons": 11,
+      "reasons_added": {
+        "multiple_animals": 11
+      },
+      "reasons_removed": {},
+      "images_with_changed_detector_or_classifier_output": 0,
+      "newly_referred_images": [
+        "basset_hound_137",
+        "Abyssinian_151",
+        "beagle_171",
+        "leonberger_17",
+        "miniature_pinscher_152",
+        "miniature_pinscher_163",
+        "scottish_terrier_154",
+        "german_shorthaired_58",
+        "wheaten_terrier_71"
+      ],
+      "newly_ready_images": []
+    },
+    "team": {
+      "role": "report_only",
+      "n": 401,
+      "served": {
+        "n": 401,
+        "referred": 80,
+        "reason_counts": {
+          "animal_too_small": 13,
+          "disagreement": 19,
+          "low_confidence": 1,
+          "multiple_animals": 43,
+          "no_animal": 14,
+          "segmentation_disagreement": 10,
+          "segmentation_unmatched": 7
+        },
+        "unmatched": 21,
+        "images_with_several_masks": 31
+      },
+      "validated": {
+        "n": 401,
+        "referred": 83,
+        "reason_counts": {
+          "animal_too_small": 12,
+          "disagreement": 19,
+          "low_confidence": 1,
+          "multiple_animals": 51,
+          "no_animal": 14,
+          "segmentation_disagreement": 10,
+          "segmentation_unmatched": 3
+        },
+        "unmatched": 17,
+        "images_with_several_masks": 42
+      },
+      "images_changed_verdict": 3,
+      "newly_referred": 3,
+      "newly_ready": 0,
+      "images_changed_reasons": 12,
+      "reasons_added": {
+        "multiple_animals": 8
+      },
+      "reasons_removed": {
+        "animal_too_small": 1,
+        "segmentation_unmatched": 4
+      },
+      "images_with_changed_detector_or_classifier_output": 0,
+      "by_labelled_animals": {
+        "served": {
+          "multi_animal_photos": 52,
+          "multi_animal_ready": 17,
+          "single_animal_photos": 349,
+          "single_animal_referred": 45
+        },
+        "validated": {
+          "multi_animal_photos": 52,
+          "multi_animal_ready": 15,
+          "single_animal_photos": 349,
+          "single_animal_referred": 46
+        }
+      },
+      "served_baseline_vs_report": {
+        "reference": {
+          "source": "P2_supplementary_D_multi_animal_review_20261106.json (T4)",
+          "referred": 80,
+          "multi_animal_ready": 17,
+          "single_animal_referred": 45
+        },
+        "this_run": {
+          "referred": 80,
+          "multi_animal_ready": 17,
+          "single_animal_referred": 45
+        },
+        "same": true
+      }
+    }
+  },
+  "decision": "keep_served_conf",
+  "provenance": {
+    "recorded_utc": "2026-11-30T14:20:44Z",
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "code_source": "git",
+    "commit": "428b90633bd880cafb950b74897d8026dbb6bce8",
+    "branch": "phase2-feedback-closure",
+    "dirty": false,
+    "dirty_files": [],
+    "source_fingerprint": {
+      "sha256": "b52e2d4bfd2a49e1795e5d734420926578e7a1c7dc5d1f96291324d75af7036a",
+      "files": 56
+    },
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "device": "Tesla T4",
+    "manifest": "/content/drive/MyDrive/capstone /smart-pet-vision/runs/manifest.json",
+    "split_version": "v1 (runs/data/metadata.csv)"
+  }
+}

@@ -114,7 +114,7 @@ def submission_checks(root):
     check("match-IoU sweep quoted as counts, with the per-image limitation",
           all(f"{r['unmatched']} of 1,106" in tex or f"{r['unmatched']} (" in tex for r in ms)
           and f"{ms[1]['referred']} referred" in tex and "only counts were saved" in tex
-          and "were not evaluated through the pipeline" in tex)
+          and "full pipeline refers the same number of images" in tex)  # 30 Nov: mask confidence now evaluated through the pipeline (Part 9)
     d = g["D_pipeline_validation"]
     st = {r["stage"]: r for r in d["stage_percentiles_T4"]}
     check("per-stage p50/p95", all(has(st[k]["p50_ms"], "{:.1f}") and has(st[k]["p95_ms"], "{:.1f}")
@@ -458,6 +458,30 @@ def submission_checks(root):
           f"{mc['images_with_identical_masks']:,} of {mc['n_images']:,}" in tex and f"{mc['mIoU_onnx']:.5f}" in tex
           and f"{mc['mean_dice_onnx']:.5f}" in tex
           and f"{p14['raw_output_difference']['max_abs_diff']['head']:.5f}" in tex)
+    p9 = load(root, "P2_part9_mask_conf_pipeline_20261130.json")
+    val, test, team = (p9["sets"][k] for k in ("oxford_val", "oxford_test", "team"))
+    recount = {}
+    for split in ("val", "test"):
+        for tag in ("served", "validated"):
+            with (fb / f"part9_oxford_{split}_{tag}.csv").open() as stream:
+                recs = list(csv.DictReader(stream))
+            recount[split, tag] = (len(recs), sum(r["verdict"] != "ready" for r in recs))
+    check("Part 9 referral counts recomputed from the per-image files",
+          recount["val", "served"] == (1106, val["served"]["referred"]) and recount["val", "validated"] == (1106, val["validated"]["referred"])
+          and recount["test", "served"] == (1106, test["served"]["referred"]) and recount["test", "validated"] == (1106, test["validated"]["referred"]))
+    same = (val["served"]["referred"] == val["validated"]["referred"]
+            and val["served"]["reason_counts"] == val["validated"]["reason_counts"])
+    check("Part 9 decision follows the rule on validation only and the manifest keeps the decided value",
+          p9["rule"]["decision_set"] == "oxford_val" and val["role"] == "decision"
+          and p9["decision"] == ("serve_validated_conf" if same else "keep_served_conf")
+          and load(root, "M8_manifest.json").get("segmenter_conf", 0.25) == (0.10 if same else 0.25)
+          and p9["device"].startswith("cuda") and team["served_baseline_vs_report"]["same"],
+          p9["decision"])
+    check("Part 9 numbers stated in the report",
+          all(f"{x} &" in tex or f" {x} " in tex for x in (val["served"]["referred"], val["validated"]["referred"]))
+          and f"Oxford validation, 1,106 (decision) & {val['served']['referred']} & {val['validated']['referred']} & {val['images_changed_verdict']}" in tex
+          and f"Oxford test, 1,106 (report only) & {test['served']['referred']} & {test['validated']['referred']} & {test['images_changed_verdict']}" in tex
+          and f"Team photos, 401 (report only) & {team['served']['referred']} & {team['validated']['referred']} & {team['images_changed_verdict']}" in tex)
     return out
 
 
