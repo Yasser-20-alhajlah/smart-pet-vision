@@ -195,7 +195,8 @@ def part7_sheets(sample: pd.DataFrame, image_dir: Path, processed: Path, out: Pa
     return record
 
 
-def part7_tally(review: pd.DataFrame, sample_record: dict, reviewer: str, review_date: str | None = None) -> dict:
+def part7_tally(review: pd.DataFrame, sample_record: dict, reviewer: str, review_date: str | None = None,
+                record_note: str | None = None) -> dict:
     """Count of wrong masks from a completed review table. The reviewer is a named person."""
     if not reviewer or not reviewer.strip():
         raise ValueError("A named reviewer is required.")
@@ -210,7 +211,8 @@ def part7_tally(review: pd.DataFrame, sample_record: dict, reviewer: str, review
     by_split = {s: {"checked": int((review.split == s).sum()), "wrong": int((wrong.split == s).sum())}
                 for s in sorted(review.split.unique())}
     return {"part": 7, "reviewer": reviewer.strip(), "review_date": review_date or utc_now()[:10],
-            "recorded_utc": utc_now(), "rule": sample_record["rule"], "population": sample_record["population"],
+            "recorded_utc": utc_now(), "how_recorded": record_note or "review table filled by the reviewer",
+            "rule": sample_record["rule"], "population": sample_record["population"],
             "ids_sha256": sample_record["ids_sha256"], "n_checked": n, "n_wrong": int(len(wrong)),
             "n_ok": n - int(len(wrong)), "wrong_share": len(wrong) / n,
             "wrong_share_ci95_clopper_pearson": [low, high], "by_split": by_split,
@@ -541,7 +543,7 @@ def cmd_part7_sheets(a) -> int:
 
 def cmd_part7_tally(a) -> int:
     result = part7_tally(pd.read_csv(a.review, dtype=str), json.loads(a.sample.read_text(encoding="utf-8")),
-                         a.reviewer, a.review_date)
+                         a.reviewer, a.review_date, a.record_note)
     path = write_json(a.out / f"P2_part7_trimap_sample_check_{_stamp()}.json", result)
     print(json.dumps({k: result[k] for k in ("reviewer", "n_checked", "n_wrong", "wrong_share_ci95_clopper_pearson")}))
     print(path)
@@ -627,6 +629,7 @@ def main() -> int:
     s.add_argument("--sample", type=Path, required=True)
     s.add_argument("--reviewer", required=True, help="full name of the person who looked at the sheets")
     s.add_argument("--review-date", default=None, help="YYYY-MM-DD; default today (UTC)")
+    s.add_argument("--record-note", default=None, help="how the verdicts reached the table, if not typed by the reviewer")
     s.add_argument("--out", type=Path, required=True)
     s.set_defaults(fn=cmd_part7_tally)
 

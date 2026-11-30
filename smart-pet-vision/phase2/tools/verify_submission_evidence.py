@@ -415,6 +415,49 @@ def submission_checks(root):
                   for k in ('tp','fp','fn'))
           and all(v['difference']==0 for v in extra['classifier'].values())
           and all(f"{by[c][k]:.6f}" in body for c in ('cat','dog') for k in ('box_AP50_95','mask_AP50_95')))
+    # Phase 2 feedback of 30 November 2026 (Parts 7 and 14; Part 9 below)
+    import statistics as st
+    fb = root / "report" / "evidence" / "phase2_feedback_20261130"
+    p7 = load(root, "P2_part7_trimap_sample_check_20261130.json")
+    sample = json.loads((fb / "part7_sample.json").read_text())
+    with (fb / "part7_review.csv").open() as stream:
+        review = list(csv.DictReader(stream))
+    verdicts = [r["verdict"].strip().lower() for r in review]
+    ids = hashlib.sha256("\n".join(r["image"] for r in review).encode()).hexdigest()
+    check("Part 7 count equals its review table and recorded sample",
+          len(review) == p7["n_checked"] == sample["n"] == 50 and set(verdicts) <= {"ok", "wrong"}
+          and verdicts.count("wrong") == p7["n_wrong"] and ids == p7["ids_sha256"] == sample["ids_sha256"]
+          and [r["image"] for r in review] == sample["images"] and p7["reviewer"].strip() != ""
+          and all((fb / name).is_file() for name in sample["sheets"]),
+          f"{p7['n_wrong']} of {p7['n_checked']} wrong")
+    check("Part 7 count, interval and reviewer stated in the report",
+          f"{p7['n_wrong']} of {p7['n_checked']} wrong" in tex and p7["reviewer"] in tex
+          and f"{100 * p7['wrong_share_ci95_clopper_pearson'][1]:.1f}\\%" in tex)
+    p14 = load(root, "P2_part14_seg_onnx_mask_parity_20261130.json")
+    mc, rule = p14["mask_comparison"], p14["rule"]
+    with (fb / "part14_per_image.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+
+    def mean(key):
+        return st.mean(float(r[key]) for r in rows)
+
+    check("Part 14 aggregates recomputed from the per-image file",
+          len(rows) == mc["n_images"] == len({r["image"] for r in rows}) == 1106
+          and abs(mean("pt_vs_onnx_iou") - mc["mean_mask_iou_pt_vs_onnx"]) < 1e-12
+          and sum(float(r["pt_vs_onnx_disagreement"]) == 0 for r in rows) == mc["images_with_identical_masks"]
+          and sum(r["instances_pt"] == r["instances_onnx"] for r in rows) == round(mc["same_instance_count_share"] * len(rows))
+          and all(abs(mean(k) - mc[m]) < 1e-12 for k, m in [("iou_pt", "mIoU_pt"), ("iou_onnx", "mIoU_onnx"),
+                                                            ("dice_pt", "mean_dice_pt"), ("dice_onnx", "mean_dice_onnx")]))
+    check("Part 14 pass rule is the one fixed before the run and is applied as written",
+          (rule["mean_mask_iou_min"], rule["same_instance_count_min"], rule["task_metric_abs_diff_max"]) == (0.99, 0.98, 0.005)
+          and mc["passed_mask_parity"] == (mc["mean_mask_iou_pt_vs_onnx"] >= 0.99 and mc["same_instance_count_share"] >= 0.98
+                                           and abs(mc["mIoU_onnx"] - mc["mIoU_pt"]) <= 0.005
+                                           and abs(mc["mean_dice_onnx"] - mc["mean_dice_pt"]) <= 0.005)
+          and p14["seg_weights_sha256"].startswith("868f3842bf0e"))
+    check("Part 14 numbers stated in the report",
+          f"{mc['images_with_identical_masks']:,} of {mc['n_images']:,}" in tex and f"{mc['mIoU_onnx']:.5f}" in tex
+          and f"{mc['mean_dice_onnx']:.5f}" in tex
+          and f"{p14['raw_output_difference']['max_abs_diff']['head']:.5f}" in tex)
     return out
 
 

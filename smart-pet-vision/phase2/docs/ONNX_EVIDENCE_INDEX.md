@@ -20,6 +20,26 @@ The bound is not relaxed. The service runs the **PyTorch** detector (`runs/manif
 Agreement in rows 2 and 2b holds for those 50-image cohorts only; it does not change A9b, which is
 defined on the raw head.
 
+## Segmenter (added 30 November 2026, after the Phase 2 feedback)
+
+The Phase 2 feedback noted that only the detector and the classifier had been exported. The delivered
+YOLO11s-seg checkpoint (sha256 `868f3842…`) was exported with the detector's settings (opset 17, FP32,
+fixed 1×3×640×640 input) and compared with PyTorch. Pass rule written in
+`tools/close_phase2_feedback.py` before the run: mean mask IoU ≥ 0.99, same instance count on ≥ 98% of
+the images, mIoU and Dice within 0.005. A9b is defined on the detector and is not affected.
+
+| Measurement | Population | Result | Evidence (`report/evidence/`) |
+|---|---|---|---|
+| S1. Final masks at the served settings (conf 0.25, NMS 0.70, full-resolution masks), same square letterboxed input for both backends | Oxford test, 1,106 images, CPU | mean mask IoU PyTorch vs ONNX 0.9999999 (lowest image 0.99997); identical masks on 1,098 of 1,106; same instance count on 1,106 of 1,106; rule passed | `P2_part14_seg_onnx_mask_parity_20261130.json`, `phase2_feedback_20261130/part14_per_image.csv` |
+| S2. Task metric against the trimap body masks, same run | Oxford test, 1,106 images | mIoU 0.92296 (ONNX) vs 0.92296 (PyTorch); Dice 0.95862 vs 0.95862 | same files |
+| S3. Raw outputs (reported, not a criterion) | 4 random 640×640 inputs, seed 0, CPU, one PyTorch thread | decoded head 0.00067 (box channels, pixels); class scores 1.3e-7; mask coefficients 7.9e-6; prototype masks 8.3e-6 | `P2_part14_seg_onnx_mask_parity_20261130.json` (`raw_output_difference`) |
+
+Run: notebook `12_phase2_feedback_closure.ipynb`, Colab CPU runtime, code commit `428b906`, 30 November
+2026. Reproduce: `python tools/close_phase2_feedback.py part14 --seg-weights <best.pt> --manifest
+runs/manifest.json --metadata runs/data/metadata.csv --image-dir <images> --processed <processed>
+--out <new folder>`. The exported file (40.5 MB, sha256 `ad6a5cb1…`) is kept in the team Drive, not in Git.
+No ONNX model is served.
+
 ## Historical result kept as is
 
 `M8_onnx_parity_real_images.json` (50 images): 98% same count and classes, largest final-box shift

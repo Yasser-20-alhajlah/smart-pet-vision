@@ -102,6 +102,9 @@ class Part7(unittest.TestCase):
             self.assertEqual((result["n_checked"], result["n_wrong"], result["n_ok"]), (50, 2, 48))
             self.assertEqual(sum(v["wrong"] for v in result["by_split"].values()), 2)
             self.assertEqual(len(result["wrong_images"]), 2)
+            self.assertEqual(result["how_recorded"], "review table filled by the reviewer")
+            noted = cf.part7_tally(review, record, "A Reviewer", "2026-11-30", "stated by the reviewer in a message")
+            self.assertEqual(noted["how_recorded"], "stated by the reviewer in a message")
             self.assertAlmostEqual(result["wrong_share_ci95_clopper_pearson"][1], 0.13714, places=4)
             json.dumps(result)
             with self.assertRaises(ValueError):                  # no anonymous review
