@@ -1,0 +1,39 @@
+{
+  "part": 7,
+  "reviewer": "Yasser Mansour Alhajlah",
+  "review_date": "2026-11-30",
+  "recorded_utc": "2026-11-30T13:06:42Z",
+  "how_recorded": "The reviewer looked at the five review sheets in Google Drive and reported the result in a message on 30 November 2026 at 16:05 (Riyadh): all 50 masks correct. The verdict column was filled from that statement.",
+  "rule": {
+    "n": 50,
+    "seed": 42,
+    "population": "all cleaned images of split v1 (train, validation and test)",
+    "wrong_if": "the body mask (trimap foreground plus border band) misses a clear part of the animal, covers a clear non-animal region, or marks another object; differences inside the border band are not errors"
+  },
+  "population": 7335,
+  "ids_sha256": "4ebc931fd8914772cbefebb4e4db4799f0a3582f164d637bb46068c91267751d",
+  "n_checked": 50,
+  "n_wrong": 0,
+  "n_ok": 50,
+  "wrong_share": 0.0,
+  "wrong_share_ci95_clopper_pearson": [
+    0.0,
+    0.07112173646419767
+  ],
+  "by_split": {
+    "test": {
+      "checked": 10,
+      "wrong": 0
+    },
+    "train": {
+      "checked": 34,
+      "wrong": 0
+    },
+    "val": {
+      "checked": 6,
+      "wrong": 0
+    }
+  },
+  "wrong_images": [],
+  "scope": "visual check of a random sample by one person; an estimate, not a check of every mask"
+}

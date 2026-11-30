@@ -75,6 +75,7 @@
   {\Large \projecttitle}\\[4pt]
   \teamname\ \textperiodcentered\ Phase 2 (M4, M5, M8, 45 points) \textperiodcentered\ Due 15 November 2026\\[3pt]
   {\footnotesize Delivery commit: \texttt{\deliverycommit}}\\[2pt]
+  {\footnotesize Revised 30 November 2026 after the Phase 2 feedback; assessed submission: commit \texttt{9a7566d}}\\[2pt]
   {\footnotesize Abdulrahman \idAbdulrahman{} \quad Yasser \idYasser{} \quad Mohammed \idMohammed{} \quad Musaad \idMusaad{}}
 \end{center}
 \vspace{4pt}
@@ -101,7 +102,7 @@ Field & Our answer \\
 Team name & Smart Pet Vision \\
 Team size & 4 (Section 5, open-world extension, is therefore omitted) \\
 Topic & Original topic, approved by the instructor (19 October 2026): pet photo review for shelter adoption listings \\
-Code repository and commit hash & \url{https://github.com/Yasser-20-alhajlah/smart-pet-vision}. Code under \texttt{smart-pet-vision/phase2/}. Delivered commit: \texttt{\deliverycommit}. The 12 November revision updates Phase 1 data/evaluation guards, source provenance, documentation, experimental review holds, the fail-fast HTTP smoke tool and regression tests. The matching code archive records this commit, its tree and every file hash in \texttt{CODE\_ARCHIVE\_INDEX.json}. Historical split-v1 results are associated with \texttt{879b0e8}; supplementary runs have separate provenance in Sections 4.8--4.11. \\
+Code repository and commit hash & \url{https://github.com/Yasser-20-alhajlah/smart-pet-vision}. Code under \texttt{smart-pet-vision/phase2/}. Delivered commit: \texttt{\deliverycommit}. This build is the revision of 30 November 2026 (response to the Phase 2 feedback); the report assessed by the instructor was built from \texttt{9a7566d}. The 12 November revision updates Phase 1 data/evaluation guards, source provenance, documentation, experimental review holds, the fail-fast HTTP smoke tool and regression tests. The matching code archive records this commit, its tree and every file hash in \texttt{CODE\_ARCHIVE\_INDEX.json}. Historical split-v1 results are associated with \texttt{879b0e8}; supplementary runs have separate provenance in Sections 4.8--4.11. \\
 W\&B project & \url{https://wandb.ai/yasser-alhajlah-kaust/smart-pet-vision} \\
 Deployed service / demo & Run locally (no public hosting) from \texttt{smart-pet-vision/phase2}: \texttt{python tools/run\_service.py} checks the weights and packages and serves on 127.0.0.1 only (or \texttt{SPV\_MANIFEST=runs/manifest.json PYTHONPATH=src uvicorn spv.serve:app -{}-port 8000}); browser demo page at \texttt{http://127.0.0.1:8000/demo}; steps in \texttt{phase2/docs/QUICKSTART.md} and \texttt{TROUBLESHOOTING.md}; Colab: notebook \texttt{06\_release\_validation\_v2.ipynb} \\
 Data and code availability & Code: public repository above. Oxford-IIIT Pet: public (CC BY-SA 4.0), downloaded from the official page and not redistributed. Team photos (401): private to the four team members (Phase 1 report) because they were given with their owners' consent, are used only for evaluation and can show people and homes; consent and provenance are in the team's collection records; only aggregate results are published (\texttt{report/evidence/}). Trained weights (three files, 134\,MB): team Drive, not in Git; their SHA-256 values are in \texttt{QUICKSTART.md} \\
@@ -207,6 +208,7 @@ Multi-animal photos marked ready & 17 of 52 & Team photos with $\geq2$ animals &
 p95 latency (A8) & 61.4\,ms & First 50 Oxford test images, cycled & T4, PyTorch, in-process, batch 1, 10 warm-up, 200 calls & \ev{M8_benchmark_pytorch} \\
 p95 latency over HTTP & 430.8\,ms & 300 team photos & CPU only, uvicorn, one worker, 5 warm-up & \ev{P2_cpu_http_validation_mu2tolkg}; \run{mu2tolkg} \\
 Detector ONNX parity (A9b) & 0.0018 (bound 0.001); 0.0018--0.0023 on re-runs & 4 random inputs, seed 0 & Max abs difference of the raw head, CPU & \ev{M8_onnx_parity}, \ev{M8_onnx_parity_recheck_A9b_20261105} \\
+Segmenter ONNX mask parity (30 November) & Mean mask IoU 0.9999999; identical masks on 1,098 of 1,106 & Oxford test, 1,106 & PyTorch vs ONNX Runtime, CPU, served mask settings (\tconf{} 0.25, \tnms{} 0.70), same letterboxed input & \ev{P2_part14_seg_onnx_mask_parity_20261130} \\
 First retraining on split v2, 7 November & mAP50 0.978 / mAP50--95 0.821; mIoU 0.921 & Split-v2 test, 1,050 images (not the same images as split v1) & Same recipes, one run, seed 42; 640\,px; superseded by the three-seed run above (Section~\ref{sec:suppf}) & \ev{P2_supplementary_F_split_v2_retrain_20261107} \\
 Reproduction from the delivered package & 6 of 6 metrics identical & Oxford test, 1,106 & Re-evaluation of the delivered checkpoints (box and mask mAP, mIoU, Dice), Colab T4, tolerance 0.005; run by a second team member (Mohammed Adeeb Alrashdi), as stated by the project owner & \ev{P2_reproduction_run_20261106} \\
 \end{xltabular}}
@@ -248,6 +250,25 @@ Dated acceptance criteria & Earliest dated copy of the criteria text: 18 October
 Commit hash in every run & The runs of 2 and 5 November record the code commit (\texttt{source\_commit} in their evidence files); the runs of 17--19 October did not; \texttt{spv.provenance.record()} now writes commit, branch, dirty state or source fingerprint, environment and input hashes for every new run; the delivered commit is printed on page 1 & Done for new runs \\
 Harder independent test set & The Phase 1 whole-breed and new-to-project COCO studies are reported separately; neither is a newly collected shelter cohort or a pretraining-independent YOLO test. The 401 team photos were already evaluated. A future shelter collection, screening and annotation protocol is fixed in \path{docs/INDEPENDENT_TEST_SET_PROTOCOL.md} (not started) & Open \\
 Class imbalance and per-class recall & Per-class precision, recall and F1 at the operating point are in Section 2.4 (cat recall 0.983, dog 0.948) and per-species IoU/Dice in Section 3.4. No class weights or balanced sampling were applied to the delivered detector. A controlled comparison was run on 6 November (Section~\ref{sec:supp}, experiment E): with cat images oversampled and everything else unchanged, validation mAP50--95 rose from 0.844 to 0.854 and dog recall at the operating point from 0.940 to 0.955; the test split was not used and the delivered detector was kept & Done on validation; not promoted \\
+\end{xltabular}}
+
+\subsection*{Response to the Phase 2 feedback (43.5/45)}
+
+Phase 2 was assessed on 30 November 2026 at 43.5 of 45 (M4 15/15, M5 14/15, M8 14.5/15), with half a point deducted in each of Parts 7, 9 and 14. The three points were answered on the same day with new evaluation runs of the delivered weights; nothing was retrained and no earlier result was replaced. The report assessed by the instructor is the delivered commit \texttt{9a7566d} (branch \texttt{phase2-submitted-9a7566d}); the changes made for this response are marked ``30 November'' where they appear. The rules were written in \path{tools/close_phase2_feedback.py} before the first run (code commit \texttt{428b906}; notebook 12; Colab CPU runtime; weight hashes equal to the evaluated files).
+
+{\small
+\begin{xltabular}{\linewidth}{@{}p{3.1cm} Y p{1.9cm}@{}}
+\toprule
+Point & What was done and what it shows & Status \\
+\midrule
+\endhead
+\midrule\multicolumn{3}{r@{}}{\footnotesize continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Part 7: number of masks checked visually not retained & Counted check of 50 masks drawn at random from the 7,335 images (seed 42): 0 of 50 wrong, reviewer named, sample list and review sheets kept (Section 3.1) & Done \\
+Part 9: served mask confidence (0.25) is not the validated value (0.10) & Full pipeline at both values on the 1,106 validation images (decision), the test split and the team photos (report only), with a rule fixed before the run: serve 0.10 only if referrals do not change. They change: 34 to 40 on validation, all six new referrals false \texttt{multiple\_animals} alarms from a second low-confidence mask; 0.25 is kept by the stated rule (Section 3.3) & Done; 0.25 kept \\
+Part 14: segmenter not exported or checked & YOLO11s-seg exported to ONNX (opset 17, FP32) and compared with PyTorch on the 1,106 test images at the served settings: identical masks on 1,098 images, same instance count on all, mIoU 0.92296 for both backends; rule fixed before the run and passed (Section 4.4). Criterion A9b (detector) stays not met & Done \\
 \end{xltabular}}
 
 \subsection*{Reproduction numbers and identifiers (Part 13)}
@@ -487,7 +508,7 @@ Item & Our answer \\
 Source of masks & Oxford-IIIT Pet pixel trimaps: body mask = foreground plus the ambiguous border class. SAM 2.1-B, prompted with the ground-truth box, produced a second set of 300 test masks used as the baseline. The dataset provides a hand-annotated trimap for every image, so SAM was not needed to create training targets; its generated masks were checked visually and scored against the trimaps to show what a promptable model gives without training (Section~3.4) \\
 Images with masks (train / val / test) & 5,123 / 1,106 / 1,106 \\
 Class distribution & One animal per image: cat 1,652 / 357 / 357; dog 3,471 / 749 / 749 \\
-How masks were checked & Automatic: images without a usable trimap removed in cleaning. The GT overlay generator selects 24 test samples (Figure~\ref{fig:gtmask}); this establishes the displayed sample count, not a retained count or named reviewer for the original visual inspection. The team representative confirmed on 14 November that Mohammed Alrashdi carried out the segmentation workstream. This records his attribution; the original per-person visual-review count was not retained, so 24 displayed overlays must not be presented as proof that he checked all masks \\
+How masks were checked & Automatic: images without a usable trimap removed in cleaning. \textbf{Counted visual check (30 November 2026, after the Phase 2 feedback):} 50 images were drawn at random from the 7,335 (seed 42; 34 train, 6 validation, 10 test) and the body mask and its border band were overlaid on each. A mask counts as wrong if it misses a clear part of the animal, covers a clear non-animal region or marks another object; differences inside the border band are not errors. Result: \textbf{0 of 50 wrong}; the exact 95\% interval for the share of wrong masks in the dataset is 0 to 7.1\%. Reviewer: Yasser Mansour Alhajlah. The count, the list of sampled images and the five review sheets are in \ev{P2_part7_trimap_sample_check_20261130.json} and \path{report/evidence/phase2_feedback_20261130/}. This is a sample of one reviewer, not a check of every mask. The 24 overlays of Figure~\ref{fig:gtmask} remain a display sample: the count of the original visual inspection in October was not retained. The team representative confirmed on 14 November that Mohammed Alrashdi carried out the segmentation workstream \\
 Masks corrected or rejected & 14 images rejected for an empty trimap (Phase 1 cleaning); no mask was hand-edited \\
 Label format & YOLO segmentation polygons from the binary body mask. Border pixels count as body in the main metric; a second metric ignores them \\
 \bottomrule
@@ -533,7 +554,7 @@ Each setting was swept on the 1,106 validation images (notebook 11, T4) with a r
 \toprule
 Setting (rule) & Values tried and validation result & Chosen on validation & Served \\
 \midrule
-Mask confidence (highest val mIoU; ties to higher) & Mean IoU of the union mask: 0.10: 0.92240; 0.25: 0.92216; 0.40: 0.92176; 0.55: 0.92001 & 0.10 (+0.00024 mIoU over 0.25) & 0.25 \\
+Mask confidence (highest val mIoU; ties to higher), then the serving rule of 30 November (below) & Mean IoU of the union mask: 0.10: 0.92240; 0.25: 0.92216; 0.40: 0.92176; 0.55: 0.92001. Full pipeline (30 November): referrals 34 at 0.25, 40 at 0.10 & 0.10 on mask IoU; 0.25 under the serving rule & 0.25 \\
 Mask-to-box match IoU (largest with false ``no matching mask'' $\leq1\%$) & Full pipeline: 0.05, 0.10, 0.25: 7 of 1,106 unmatched (0.6\%), 35 referred; 0.50: 14 (1.3\%), 41 referred & 0.25 (same counts as 0.10) & 0.10 \\
 Minimum mask share (largest with false ``too small'' $\leq1\%$) & 0.01: 0; 0.02: 0; 0.05: 2 (0.2\%); 0.10: 15 (1.4\%); 0.15: 57 (5.2\%) & 0.05 & 0.05 \\
 Mask resolution & \texttt{retina\_masks=True} (full resolution) & -- & on \\
@@ -541,7 +562,21 @@ Mask resolution & \texttt{retina\_masks=True} (full resolution) & -- & on \\
 \end{tabularx}}
 
 \smallskip
-All rows use the 1,106 validation images (T4, 640\,px). The minimum mask share served (0.05) is the validated choice. \emph{Match IoU:} the full pipeline was run at each value with the other served settings; 0.05, 0.10 and 0.25 give the same counts (7 unmatched, 35 referred), but only counts were saved, so whether the same images are affected cannot be confirmed. \emph{Mask confidence:} only the mask metric was compared (mean IoU 0.92240 at 0.10 vs 0.92216 at 0.25); referrals and other safety behaviour at 0.10 were not evaluated through the pipeline. The release manifest was therefore left unchanged rather than re-released without that check. At the validated confidence 0.10 the test split gives mIoU 0.922 and Dice 0.958, against 0.923 and 0.959 at the served 0.25.
+All rows use the 1,106 validation images (T4, 640\,px). The minimum mask share served (0.05) is the validated choice. \emph{Match IoU:} the full pipeline was run at each value with the other served settings; 0.05, 0.10 and 0.25 give the same counts (7 unmatched, 35 referred), but only counts were saved, so whether the same images are affected cannot be confirmed. \emph{Mask confidence.} The mask-IoU sweep prefers 0.10 by 0.00024. The served value is decided by a second rule, written in \path{tools/close_phase2_feedback.py} on 30 November before the run: \textbf{serve 0.10 only if, on the validation split, the full pipeline refers the same number of images for every reason at both values; otherwise keep 0.25}. The test split and the team photos are reported and do not enter the decision. Result (30 November, Colab Tesla T4, code \texttt{428b906}, delivered weights, all other settings as served; \ev{P2_part9_mask_conf_pipeline_20261130.json}):
+
+{\small
+\begin{tabularx}{\linewidth}{@{}P{3.3cm} P{1.45cm} P{1.45cm} P{2.9cm} Y@{}}
+\toprule
+Set (role) & Referred, 0.25 & Referred, 0.10 & Verdicts changed & Reasons that changed \\
+\midrule
+Oxford validation, 1,106 (decision) & 34 & 40 & 6 (6 newly referred, 0 newly ready) & \texttt{multiple\_animals} +6 \\
+Oxford test, 1,106 (report only) & 46 & 55 & 9 (9 newly referred, 0 newly ready) & \texttt{multiple\_animals} +11 (2 of them on images already referred) \\
+Team photos, 401 (report only) & 80 & 83 & 3 (3 newly referred, 0 newly ready) & \texttt{multiple\_animals} +8; \texttt{segmentation\_}\allowbreak\texttt{unmatched} $-4$; \texttt{animal\_too\_small} $-1$ \\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+Every Oxford image holds one animal, so each new \texttt{multiple\_animals} referral on Oxford is a false alarm: at 0.10 the segmenter keeps a second, low-confidence mask (validation images with more than one mask: 9 at 0.25, 15 at 0.10), and the pipeline correctly refuses an image it believes holds two animals. Detector and classifier outputs are identical in both runs. The rule therefore \textbf{keeps 0.25}: it gives the same masks within 0.0003 mIoU and six fewer false referrals on validation. On the team photos, which hold real multi-animal scenes, 0.10 would mark 15 instead of 17 of the 52 multi-animal photos ready and refer one more single-animal photo (46 instead of 45 of 349); these photos were inspected during development and are not used to choose a setting. The served baseline reproduces the report on the team photos (80 referrals, 17 multi-animal ready, 45 single-animal referrals; Section~\ref{sec:supp}) and differs by one image on validation (34 here against 35 in the run of 2 November, code \texttt{879b0e8}); the comparison above is paired within one run, so this difference does not affect the decision. Per-image verdicts for the Oxford splits are in \path{report/evidence/phase2_feedback_20261130/}; team-photo file names stay private. At the validated confidence 0.10 the test split gives mIoU 0.922 and Dice 0.958, against 0.923 and 0.959 at the served 0.25.
 
 \newpage
 \subsection{Test results}
@@ -663,7 +698,7 @@ Invalid input & Empty upload $\rightarrow$ HTTP 400; not an image $\rightarrow$ 
 
 \subsection{ONNX export and parity}
 
-\textbf{Export settings:} opset 17, fixed input $1\times3\times640\times640$ (detector) and $1\times3\times224\times224$ (classifier), FP32. The detector graph contains the network and the decoded raw head (boxes in pixels and class scores); confidence filtering and NMS stay in our code. Checks are kept apart: raw numerical parity (A9b), agreement of final detections, the task metric, and speed (Section 4.6).
+\textbf{Export settings:} opset 17, fixed input $1\times3\times640\times640$ (detector and, since 30 November, segmenter) and $1\times3\times224\times224$ (classifier), FP32. The detector graph contains the network and the decoded raw head (boxes in pixels and class scores); confidence filtering and NMS stay in our code. Checks are kept apart: raw numerical parity (A9b), agreement of final detections, the task metric, and speed (Section 4.6).
 
 {\small
 \begin{tabularx}{\linewidth}{@{}P{5.0cm} P{2.0cm} Y l@{}}
@@ -674,11 +709,15 @@ Classifier: max abs difference of logits (8 inputs) & $\leq 0.001$ (A9a) & $2.98
 Detector: max abs difference of raw head (4 random inputs, seed 0, CPU) & $\leq 0.001$ (A9b) & 0.0018 (acceptance); 0.0020 (re-check); 0.00198--0.00201 (six export/runtime settings, 31 Oct); 0.0018 (2 Nov); 0.0018 with one CPU thread and 0.0023 with two (new export, 5 Nov) & \textbf{No} \\
 Same metric on the evaluation set (Oxford test, 1,106 images, 640\,px) & None set in advance & Close, not identical: mAP50 0.98252 vs 0.98357; mAP50--95 0.85176 vs 0.85000 (ONNX vs PyTorch, conf 0.001 evaluation) & Reported \\
 Same decisions at the operating point (50 test images, CPU) & None set in advance & With the same letterboxed 640\,px input for both backends (3 November, first 50 Oxford test images, CPU, conf 0.40, NMS 0.50, greedy one-to-one matching): 100\% same number of detections and classes, largest final-box difference 0.00027\,px (a separate check on 50 previously inspected team photos gave 0.00055\,px). An earlier run (98\% same count and classes, largest shift 28.7\,px) did not give both backends the same square input; it is confounded by pre-processing and is not attributed to the export. Neither result changes the raw-output criterion A9b & Reported \\
+Segmenter: same masks at the served settings (Oxford test, 1,106 images, CPU, same square letterboxed 640\,px input for both backends, \tconf{} 0.25, \tnms{} 0.70, full-resolution masks; 30 November) & Mean mask IoU $\geq 0.99$; same instance count on $\geq 98\%$ of images; mIoU and Dice within 0.005 (fixed before the run) & Mean mask IoU between the backends 0.9999999, lowest image 0.99997; identical masks on 1,098 of 1,106 images; same instance count on 1,106 of 1,106; mIoU 0.92296 (ONNX) vs 0.92296 (PyTorch), Dice 0.95862 vs 0.95862 & Yes \\
+Segmenter: max abs difference of the raw outputs (4 random inputs, seed 0, CPU, one PyTorch thread; 30 November) & None set for the segmenter & Decoded head 0.00067 (box channels, pixels); class scores $1.3\times10^{-7}$; mask coefficients $7.9\times10^{-6}$; prototype masks $8.3\times10^{-6}$ & Reported \\
 Reduced precision (FP16 / INT8) & -- & Not used & -- \\
 \bottomrule
 \end{tabularx}}
 
 \smallskip
+\textbf{Segmenter export (30 November, after the Phase 2 feedback;} notebook 12, \path{tools/close_phase2_feedback.py}, Colab CPU runtime, code commit \texttt{428b906}, \ev{P2_part14_seg_onnx_mask_parity_20261130.json}): the delivered YOLO11s-seg checkpoint was exported with the detector's settings (opset 17, FP32, fixed input, no graph simplification). The graph has two outputs: the decoded head with 32 mask coefficients per candidate ($1\times38\times8400$) and 32 prototype masks ($1\times32\times160\times160$); confidence filtering, NMS and mask assembly stay in the same post-processing for both backends. The comparison is made on the final masks, because they are what the service returns: each of the 1,106 test images was run once through PyTorch and once through ONNX Runtime with the call the service uses, and the unions of the instance masks were compared pixel by pixel at the original resolution. The pass rule was written in the tool before the run. In the eight images whose masks are not identical, at most 9.4 pixels per million differ. Per-image values are in \path{report/evidence/phase2_feedback_20261130/part14_per_image.csv}. Criterion A9b concerns the detector's raw head and stays not met; the service keeps running the PyTorch models.
+
 \textbf{Where the gap sits} (notebook 11, saved per-channel diagnosis: four random $1\times3\times640\times640$ inputs, seed 0, CPU, float32 with a float64 PyTorch reference, PyTorch 2.11.0, ONNX Runtime 1.31.1): the raw head has four box-coordinate channels in pixels and two class-score channels. ONNX vs float32 PyTorch: largest difference 0.0018311 over all channels, 0.0018311 in the box channels and $1.46\times10^{-7}$ in the score channels. Against a float64 run of the same PyTorch model, float32 PyTorch differs by 0.0018189 and ONNX by 0.0009632 (box channels; score channels $1.2$--$1.4\times10^{-7}$). Changing the PyTorch convolution backend gives 0.0012207 (oneDNN off) and 0.0010986 (oneDNN off, one thread), still above 0.001; ONNX Runtime has no float64 convolution, so the two backends cannot both be run in float64. These diagnostics are consistent with float32 rounding on pixel-scale outputs rather than a wrong export, but they come from four random inputs; A9b is recorded as not met and the bound is not changed. The service runs the PyTorch detector.
 
 \textbf{Re-run and stage-by-stage diagnosis (5 November;} new export with the unchanged settings, same weights, cloud CPU container with two threads, \ev{M8_onnx_parity_recheck_A9b_20261105}): A9b is again not met, 0.0018 with one PyTorch thread and 0.0023 with two (Ultralytics' export sets one thread, so a check run right after an export uses one). Intermediate outputs of the same graph show where the difference is present and where it grows: the three neck feature maps already differ by up to $3.6\times10^{-5}$ between ONNX Runtime and float32 PyTorch, about the same as float32 against float64 PyTorch ($3.9\times10^{-5}$); in grid units the box difference is at most $8\times10^{-5}$ at every level, and the decoder multiplies it by the stride, so the largest difference is always a box height or width at a stride-32 anchor (values 415--601\,px, 6--74 float32 units in the last place). Class scores differ by at most $1.4\times10^{-7}$. The same PyTorch model on the same inputs differs from itself by 0.0019 between one and two threads and by 0.0016 with oneDNN switched off, so on this CPU the 0.001 bound on pixel-unit outputs is smaller than the run-to-run variation of the reference itself. These four-input diagnostics are consistent with float32 rounding contributing to the failure; they do not establish that every export must fail, and do not change A9b.
@@ -1087,10 +1126,11 @@ Weights over 100\,MB and private photos cannot go into Git & M8 & The repository
   \item[$\checkmark$] mAP50, mAP50--95 and per-class AP on the test split; P/R/F1 at the operating point; recall by object size (\S2.4)
   \item[$\checkmark$] False-positive breakdown, FP/FN galleries and at least one detection failure case (\S2.5)
   \item[$\checkmark$] Detector run on images and video at the operating point (\S2.6)
-  \item[$\checkmark$] Ground-truth automatic checks and overlay samples reported; original visual-review count not retained; workstream attributed to Mohammed by the team; segmentation model fine-tuned and compared with a baseline (\S3.1--3.2)
+  \item[$\checkmark$] Ground-truth automatic checks and overlay samples reported; counted visual check of 50 masks on 30 November (0 wrong); count of the original October inspection not retained; workstream attributed to Mohammed by the team; segmentation model fine-tuned and compared with a baseline (\S3.1--3.2)
   \item[$\checkmark$] Segmentation evaluated with mask mAP50--95, mIoU and Dice, and one failure case (\S3.4--3.5)
   \item[$\checkmark$] End-to-end pipeline with per-stage timing and a manifest (\S4.1--4.2)
-  \item[$\checkmark$] ONNX export with a parity check (\S4.4; detector fails A9b)
+  \item[$\checkmark$] ONNX export with a parity check (\S4.4; detector fails A9b; segmenter exported on 30 November with mask parity on the 1,106 test images)
+  \item[$\checkmark$] Served mask confidence justified by a rule fixed before the run and a full-pipeline comparison at 0.10 and 0.25 (\S3.3, 30 November)
   \item[$\checkmark$] Working HTTP service with input and output contracts (\S4.3, \S4.5)
   \item[$\checkmark$] p50/p95/p99 latency, throughput and memory measured with warm-up and stated conditions (\S4.6)
   \item[$\checkmark$] Verdict reported against the acceptance criteria (\S\ref{sec:verdict})
@@ -1100,7 +1140,7 @@ Weights over 100\,MB and private photos cannot go into Git & M8 & The repository
   \item[$\checkmark$] Delivered commit named in Section 1 and recorded in the source archive; repository links pinned to commits, not branches
   \item[$\checkmark$] Model card with failure modes and out-of-scope uses (\S4.7; \texttt{docs/model\_card.md}); go/no-go decision against the criteria and their documented timing limits in Section 1
   \item[$\checkmark$] Phase 1 feedback on the split answered with evidence: grouping run, owner review, and one supplementary retraining on a split without crossing groups (\S1, \S\ref{sec:suppf})
-  \item[$\checkmark$] Notebooks statically checked (15 of 15 parse; \texttt{tools/check\_notebooks.py}); the executed runs they document are cited by W\&B run and evidence file
+  \item[$\checkmark$] Notebooks statically checked (16 of 16 parse on 30 November; \texttt{tools/check\_notebooks.py}); the executed runs they document are cited by W\&B run and evidence file
 \end{itemize}
 
 % =====================================================================
@@ -1112,7 +1152,7 @@ Weights over 100\,MB and private photos cannot go into Git & M8 & The repository
 Criterion & Max (team of 4) & Self-score & Strongest evidence (section) & Known gap \\
 \midrule
 Object detection (M4) & 15 & 14 & Test AP per class, sweep on validation, COCO-as-is baseline, FP taxonomy, team-photo size analysis, video (\S2) & Alternative recipes (cat oversampling, YOLO11n) compared on validation only (\S\ref{sec:supp}, \S\ref{sec:suppg}); small and secondary animals (team recall 0.169 medium, 0/10 small) \\
-Segmentation (M5) & 15 & 14 & Two baselines on validation and test, settings swept on validation, border analysis, failure gallery (\S3) & Second recipe (YOLO11n-seg) compared on validation only (\S\ref{sec:suppg}); served mask confidence (0.25) differs from the validated 0.10 by 0.0002 mIoU \\
+Segmentation (M5) & 15 & 14 & Two baselines on validation and test, settings swept on validation, border analysis, failure gallery (\S3) & Second recipe (YOLO11n-seg) compared on validation only (\S\ref{sec:suppg}); served mask confidence 0.25 kept by a stated pipeline rule (0.10 adds six false referrals on validation; Section 3.3) \\
 Integration and deployment (M8) & 15 & 13 & Manifest, HTTP contracts, per-stage p50/p95, T4 and CPU checks, ONNX task-level comparison, verdict table (\S4) & A9b fails (PyTorch served instead); multi-animal false-ready cases (17 of 52) \\
 \midrule
 \textbf{Total} & \textbf{45} & \textbf{41} & & \\

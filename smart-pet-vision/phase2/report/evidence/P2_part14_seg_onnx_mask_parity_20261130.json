@@ -1,0 +1,169 @@
+{
+  "part": 14,
+  "executed_utc": "2026-11-30T13:26:02Z",
+  "rule": {
+    "mean_mask_iou_min": 0.99,
+    "same_instance_count_min": 0.98,
+    "task_metric_abs_diff_max": 0.005,
+    "raw_tensor_difference": "reported, not a pass condition; the detector criterion A9b is unchanged"
+  },
+  "rules_fixed_on": "2026-11-30, before the first run",
+  "model": "YOLO11s-seg (delivered checkpoint)",
+  "seg_weights_sha256": "868f3842bf0e05c8b936d3e51e6e81b7f44fdcf12f7b666e5041bf1d47a5d8ee",
+  "onnx_file": "yolo11s_seg_868f3842bf0e.onnx",
+  "onnx_sha256": "ad6a5cb14b9696d55b10581ace1aa15e097b5861302e3d044a8b8ce88c7b5097",
+  "export": {
+    "opset": 17,
+    "simplify": false,
+    "dynamic": false,
+    "precision": "FP32",
+    "input": [
+      1,
+      3,
+      640,
+      640
+    ]
+  },
+  "mask_comparison": {
+    "cohort": "Oxford-IIIT Pet split v1, test split, 1106 images",
+    "conf": 0.25,
+    "nms_iou": 0.7,
+    "retina_masks": true,
+    "same_square_letterboxed_input": true,
+    "device": "cpu",
+    "n_images": 1106,
+    "mean_mask_iou_pt_vs_onnx": 0.9999998977109243,
+    "min_mask_iou_pt_vs_onnx": 0.9999716537218664,
+    "images_with_identical_masks": 1098,
+    "max_pixel_disagreement_share": 9.374004012073717e-06,
+    "same_instance_count_share": 1.0,
+    "ground_truth": true,
+    "mIoU_pt": 0.9229592015391392,
+    "mIoU_onnx": 0.9229592174013247,
+    "mean_dice_pt": 0.9586201153333302,
+    "mean_dice_onnx": 0.9586201244223185,
+    "checks": {
+      "mean_mask_iou": true,
+      "same_instance_count": true,
+      "task_metric": true
+    },
+    "passed_mask_parity": true
+  },
+  "lowest_mask_iou_images": [
+    {
+      "image": "Bombay_180",
+      "pt_vs_onnx_iou": 0.9999716537218664,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    },
+    {
+      "image": "Birman_65",
+      "pt_vs_onnx_iou": 0.999985559566787,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    },
+    {
+      "image": "chihuahua_88",
+      "pt_vs_onnx_iou": 0.9999863171145531,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    },
+    {
+      "image": "english_cocker_spaniel_51",
+      "pt_vs_onnx_iou": 0.9999868155629096,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    },
+    {
+      "image": "american_pit_bull_terrier_80",
+      "pt_vs_onnx_iou": 0.9999868905756348,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    },
+    {
+      "image": "leonberger_88",
+      "pt_vs_onnx_iou": 0.9999872650399878,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    },
+    {
+      "image": "boxer_63",
+      "pt_vs_onnx_iou": 0.9999906198409125,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    },
+    {
+      "image": "pug_12",
+      "pt_vs_onnx_iou": 0.9999917468596801,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    },
+    {
+      "image": "yorkshire_terrier_74",
+      "pt_vs_onnx_iou": 1.0,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    },
+    {
+      "image": "yorkshire_terrier_72",
+      "pt_vs_onnx_iou": 1.0,
+      "instances_pt": 1,
+      "instances_onnx": 1
+    }
+  ],
+  "raw_output_difference": {
+    "max_abs_diff": {
+      "head": 0.00067138671875,
+      "boxes_px": 0.00067138671875,
+      "class_scores": 1.333591370666909e-07,
+      "mask_coefficients": 7.867813110351562e-06,
+      "prototypes": 8.344650268554688e-06
+    },
+    "inputs": 4,
+    "seed": 0,
+    "imgsz": 640,
+    "output_shapes": {
+      "head": [
+        1,
+        38,
+        8400
+      ],
+      "prototypes": [
+        1,
+        32,
+        160,
+        160
+      ],
+      "classes": 2
+    },
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "torch_threads": 1
+  },
+  "note": "Mask-level parity of the segmenter only. The detector criterion A9b (raw difference <= 0.001) stays not met and is not relaxed; the service keeps running the PyTorch models.",
+  "reference_pytorch_test_metrics": {
+    "source": "M5_yolo_seg_test_metrics.json",
+    "mIoU": 0.923,
+    "mean_dice": 0.959
+  },
+  "provenance": {
+    "recorded_utc": "2026-11-30T13:26:03Z",
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "code_source": "git",
+    "commit": "428b90633bd880cafb950b74897d8026dbb6bce8",
+    "branch": "phase2-feedback-closure",
+    "dirty": false,
+    "dirty_files": [],
+    "source_fingerprint": {
+      "sha256": "b52e2d4bfd2a49e1795e5d734420926578e7a1c7dc5d1f96291324d75af7036a",
+      "files": 56
+    },
+    "torch": "2.11.0+cu130",
+    "cuda": null,
+    "device": "cpu",
+    "seg_weights_sha256": "868f3842bf0e05c8b936d3e51e6e81b7f44fdcf12f7b666e5041bf1d47a5d8ee",
+    "split_version": "v1 (runs/data/metadata.csv)"
+  }
+}

@@ -4,6 +4,8 @@ Every notebook under `phase2/notebooks/` is listed with what it needs to run, wh
 and which evidence file that execution left. The static check (`tools/check_notebooks.py`, result
 `report/evidence/P2_notebook_static_check_20261106.json`) confirms that all 15 notebooks are valid
 nbformat files and that every code cell parses once magics are removed; it does not execute them.
+A sixteenth notebook (`12_phase2_feedback_closure.ipynb`) was added on 30 November; the static check of that day
+(`report/evidence/P2_notebook_static_check_20261130.json`) reports 16 of 16.
 
 ## What can and cannot run outside Colab/Kaggle
 
@@ -46,6 +48,7 @@ re-measure accuracy or latency; those numbers come from the executed runs below.
 | `10_log_benchmark_evidence_wandb.ipynb` | Log the saved M8 evidence files to W&B | W&B key | 31 Oct (W&B `f166xpj4`, `i8giv0x1`) | Executed; superseded by the v2 logger |
 | `10_log_evidence_documentation_v2.ipynb` | Documentation run with a digest guard against double logging | W&B key | Not run | **Optional, not run** (needs the key) |
 | `11_phase2_gap_experiments.ipynb` | Baselines (COCO models as is), validation sweeps, per-stage p50/p95, ONNX test mAP, channel diagnosis; Part F optional YOLO11n recipe; Part G W&B logging | Drive, Oxford, T4, W&B key | 2 Nov, T4, code `879b0e8` (`P2_gap_experiments_20261102.json`) | Parts A–E executed; **Part F and Part G not run** |
+| `12_phase2_feedback_closure.ipynb` (added 30 Nov) | Evidence for the Phase 2 feedback: review sheets for a counted check of 50 ground-truth masks (Part 7), the pipeline at mask confidence 0.25 and 0.10 (Part 9), YOLO11s-seg ONNX export with mask parity (Part 14); optional W&B log of the aggregates | Drive, Oxford, weights, team photos, W&B key | 30 Nov, Colab CPU runtime, code `428b906` (`P2_part7_trimap_sample_check_20261130.json`, `P2_part9_mask_conf_pipeline_20261130.json`, `P2_part14_seg_onnx_mask_parity_20261130.json`) | Executed; the count of Part 7 comes from the named reviewer, not from the notebook |
 
 ## If a re-run is wanted before 15 November
 

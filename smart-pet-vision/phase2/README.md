@@ -24,6 +24,7 @@ Current report PDF and matching source ZIP only: [Final Phase 2](https://drive.g
 | `notebooks/09_onnx_channel_diagnosis_v2.ipynb`, `10_log_evidence_documentation_v2.ipynb` | ONNX box/score diagnosis; W&B documentation run that refuses duplicate uploads |
 | `tools/preflight_release.py`, `tools/verify_submission_evidence.py` | Fail-fast checks before real-weight runs; report numbers vs saved evidence |
 | `notebooks/11_phase2_gap_experiments.ipynb` | COCO-as-is baselines, validation sweeps, per-stage p50/p95, ONNX test mAP (Colab, T4) |
+| `notebooks/12_phase2_feedback_closure.ipynb`, `tools/close_phase2_feedback.py` | Evidence for the Phase 2 feedback of 30 November: counted check of 50 ground-truth masks, pipeline at mask confidence 0.25 and 0.10, YOLO11s-seg ONNX export with mask parity (Colab) |
 | `submission/` | **Final Phase 2 report on the instructor's template**; `./build.sh` builds the PDF, source ZIP and `RELEASE_MANIFEST.json` (SHA-256 of all submission files) |
 | `report/` | Earlier free-form report (superseded for submission by `submission/`); `evidence/` is the source of every reported number |
 | `docs/model_card.md`, `docs/DEMO_AND_REHEARSAL_CHECKLIST.md` | Model card; clean-install service run, demo requests, backup recording, four-person rehearsal |
@@ -32,7 +33,7 @@ Current report PDF and matching source ZIP only: [Final Phase 2](https://drive.g
 | `docs/PRESENTATION_QA.md`, `docs/REHEARSAL_CHECKLIST_ONE_PAGE.md`, `docs/TEAM_READTHROUGH_SIGNOFF.md` | Technical Q&A; one-page rehearsal checklist; blank read-through sheet for the four members |
 | `docs/AUDIT_TRACKER_2026-11-04.md` | Release-candidate audit (issues, evidence, state), change log and verification log |
 | `docs/LEAKAGE_SAME_ANIMAL_PROTOCOL.md`, `tools/same_animal_groups.py`; `docs/INDEPENDENT_REPRODUCTION_PROCEDURE.md`, `tools/reproduce_phase2_eval.py`; `src/spv/provenance.py`; `docs/INDEPENDENT_TEST_SET_PROTOCOL.md` | Response to the Phase 1 feedback: similarity grouping executed on 6 November; v2 three-seed retraining completed 12–13 November; split-v1 checkpoint reproduction recorded on 6 November, while independent v2 checkpoint reproduction is not established; run provenance (commit, dirty state), shelter-style test-set protocol (not started) |
-| `docs/REQUIREMENTS_CHECKLIST_2026-11-06.md`, `docs/NOTEBOOK_EXECUTION_PLAN.md`, `tools/check_notebooks.py` | Every requirement of the guidelines, the rubric and the example report with its status and owner; notebook inventory (needs, executed runs, evidence) and the static check of all 15 notebooks |
+| `docs/REQUIREMENTS_CHECKLIST_2026-11-06.md`, `docs/NOTEBOOK_EXECUTION_PLAN.md`, `tools/check_notebooks.py` | Every requirement of the guidelines, the rubric and the example report with its status and owner; notebook inventory (needs, executed runs, evidence) and the static check of all 16 notebooks |
 | `runs/manifest.json` | Model paths, thresholds, classifier temperature |
 | `tests/` | Unit tests |
 
